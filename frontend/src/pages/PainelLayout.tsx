@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useSearchParams } from "react-router-dom";
 import {
   ExternalLink,
-  Lightbulb,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -13,28 +12,11 @@ import {
 } from "lucide-react";
 import { listTickets } from "../api/tickets";
 import { useAuth } from "../auth/AuthContext";
+import { Marca } from "../components/site/Marca";
 import { MenuUsuario } from "../components/site/MenuUsuario";
 import { ThemeToggle } from "../components/ui/ThemeToggle";
 import { cn } from "../lib/cn";
 import { menuDoPapel, ROTULO_PAPEL, tituloDaRota, type ItemDeMenu } from "../features/painel/navegacao";
-
-function Marca({ compacto }: Readonly<{ compacto: boolean }>) {
-  return (
-    <span className="flex items-center gap-2.5 overflow-hidden">
-      <span
-        aria-hidden
-        className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-white/10 text-accent-400"
-      >
-        <Lightbulb className="size-4.5" />
-      </span>
-      {!compacto && (
-        <span className="truncate text-[16px] font-bold tracking-[-0.02em] text-sidebar-ink">
-          Busca<span className="text-accent-400">LED</span>
-        </span>
-      )}
-    </span>
-  );
-}
 
 function Navegacao({
   itens,
@@ -111,7 +93,7 @@ export default function PainelLayout() {
     <div className="flex h-full flex-col gap-6 p-3">
       <div className={cn("flex items-center justify-between gap-2 px-1 pt-1", compactado && "justify-center")}>
         <Link to="/painel" aria-label="Painel do BuscaLED">
-          <Marca compacto={compactado} />
+          <Marca compacto={compactado} tamanho="sm" emFundoEscuro />
         </Link>
       </div>
 

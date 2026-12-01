@@ -80,8 +80,9 @@
 }
 
 /* Escuro escolhido, nao invertido: superficies azul-ardosia, marca clareada
-   para manter contraste, acento rebaixado para nao vibrar no escuro. */
-:root[data-theme="dark"] {
+   para manter contraste, acento rebaixado para nao vibrar no escuro. Sem o
+   :root, escurece tambem um trecho isolado dentro do tema claro. */
+[data-theme="dark"] {
   color-scheme: dark;
 
   --canvas: #0d1520;
@@ -240,7 +241,7 @@
     color: var(--accent-ink);
   }
 
-  :root[data-theme="dark"] ::selection {
+  [data-theme="dark"] ::selection {
     background-color: var(--brand-700);
     color: #081019;
   }

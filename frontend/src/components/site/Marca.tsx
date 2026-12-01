@@ -16,13 +16,32 @@ export function Marca({
   className,
   tamanho = "md",
   emFundoEscuro = false,
+  compacto = false,
 }: Readonly<{
   className?: string;
   tamanho?: "sm" | "md" | "lg";
   /** Para superfícies que já são escuras em qualquer tema, como o painel do login. */
   emFundoEscuro?: boolean;
+  /** Caixa estreita, como a sidebar recolhida: só o símbolo cabe. */
+  compacto?: boolean;
 }>) {
   const { tema } = useTema();
+
+  // A logo é 2,9x mais larga que alta e não entra em 48px. O quadrado do
+  // favicon é o único recorte da marca que existe hoje — mesmo símbolo que
+  // aparece na aba do navegador.
+  if (compacto) {
+    return (
+      <img
+        src="/favicon-48.png"
+        alt="BuscaLED"
+        width={32}
+        height={32}
+        className={cn("block shrink-0 rounded-[8px]", className)}
+      />
+    );
+  }
+
   const altura = ALTURAS[tamanho];
   const largura = Math.round(altura * PROPORCAO);
   const transparente = emFundoEscuro || tema === "escuro";

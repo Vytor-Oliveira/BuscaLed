@@ -65,10 +65,27 @@ export interface VehicleModelOption {
 export interface VehicleModelCandidate {
   id: string;
   model: string;
+  yearStart: number;
+  yearEnd: number;
+}
+
+/**
+ * Uma das versões que casaram, com a iluminação dela junto. A matriz repete o
+ * mesmo nome em faixas de ano diferentes ("TIGUAN" duas vezes), então o nome
+ * sozinho não identifica nada — é a lâmpada de cada posição que distingue.
+ */
+export interface AmbiguousCandidate {
+  id: string;
+  model: string;
+  yearStart: number;
+  yearEnd: number;
+  positions: { position: LightingPosition; socketCodes: string[] }[];
 }
 
 export interface CompatibilityRepository {
   findVehicleModelCandidates(vehicle: VehicleInfo): Promise<VehicleModelCandidate[]>;
+  // A escolha da versão volta por id: dois registros podem ter nome idêntico.
+  findVehicleModelById(id: string): Promise<VehicleModelCandidate | null>;
   findFittings(vehicleModelId: string): Promise<VehicleFittingRecord[]>;
   findLedModelsBySocketCodes(socketCodes: string[]): Promise<CompatibleLed[]>;
   listMakes(): Promise<string[]>;
@@ -98,9 +115,9 @@ export class VehicleNotFoundError extends Error {
  * qualquer uma arriscaria indicar o LED errado, então o usuário escolhe.
  */
 export class AmbiguousVehicleModelError extends Error {
-  readonly candidates: string[];
+  readonly candidates: AmbiguousCandidate[];
 
-  constructor(vehicle: VehicleInfo, candidates: string[]) {
+  constructor(vehicle: VehicleInfo, candidates: AmbiguousCandidate[]) {
     super(
       `Mais de uma versão de ${vehicle.make} ${vehicle.model} ${vehicle.year} tem iluminação diferente. Selecione a versão exata.`
     );

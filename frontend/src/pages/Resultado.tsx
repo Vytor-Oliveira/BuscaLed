@@ -11,7 +11,12 @@ import {
   Warehouse,
 } from "lucide-react";
 import { ApiError } from "../api/client";
-import { buscarCompatibilidade, type PositionCompatibility } from "../api/compatibility";
+import {
+  buscarCompatibilidade,
+  versoesDoErro,
+  type PositionCompatibility,
+  type VersaoDoVeiculo,
+} from "../api/compatibility";
 import { addVehicleByDetails } from "../api/vehicles";
 import { useAuth } from "../auth/AuthContext";
 import { SiteHeader } from "../components/site/SiteHeader";
@@ -20,6 +25,7 @@ import { Button } from "../components/ui/Button";
 import { Skeleton } from "../components/ui/Skeleton";
 import { useToast } from "../components/ui/Toast";
 import { CartaoPosicao } from "../features/resultado/CartaoPosicao";
+import { EscolhaVersao } from "../features/resultado/EscolhaVersao";
 import { ResumoReserva } from "../features/resultado/ResumoReserva";
 import { useCarrinho } from "../features/reserva/CarrinhoContext";
 import {
@@ -62,6 +68,8 @@ export default function Resultado() {
   const make = params.get("make") ?? "";
   const model = params.get("model") ?? "";
   const year = Number(params.get("year") ?? "");
+  // Preenchido quando a pessoa ja escolheu a versao na tela de desempate.
+  const modelId = params.get("modelId") ?? undefined;
   const parametrosOk = Boolean(make && model && Number.isFinite(year) && year > 1900);
 
   // Entrar por link direto também precisa encher o carrinho com o veículo.
@@ -72,8 +80,8 @@ export default function Resultado() {
   }, [parametrosOk, make, model, year, definirVeiculo]);
 
   const consulta = useQuery({
-    queryKey: ["compatibilidade", make, model, year],
-    queryFn: () => buscarCompatibilidade(make, model, year).then((r) => r.positions),
+    queryKey: ["compatibilidade", make, model, year, modelId],
+    queryFn: () => buscarCompatibilidade(make, model, year, modelId).then((r) => r.positions),
     enabled: parametrosOk,
   });
 
@@ -121,6 +129,15 @@ export default function Resultado() {
   }
 
   const naoCadastrado = consulta.error instanceof ApiError && consulta.error.status === 404;
+  // 409: o carro existe em mais de uma versao e elas divergem na iluminacao.
+  // Nao e erro, e uma pergunta — a tela mostra as versoes em vez do bloco vermelho.
+  const versoes = versoesDoErro(consulta.error);
+
+  function escolherVersao(versao: VersaoDoVeiculo): void {
+    const proximo = new URLSearchParams(params);
+    proximo.set("modelId", versao.id);
+    navigate({ pathname: "/resultado", search: proximo.toString() });
+  }
   // Sem posição alguma não há o que escolher, então o trilho da reserva sai da
   // tela em vez de instruir algo impossível.
   const temPosicoes = comProduto.length > 0;
@@ -210,7 +227,11 @@ export default function Resultado() {
               </div>
             )}
 
-            {consulta.isError && !naoCadastrado && (
+            {versoes && (
+              <EscolhaVersao versoes={versoes} aoEscolher={escolherVersao} />
+            )}
+
+            {consulta.isError && !naoCadastrado && !versoes && (
               <div
                 role="alert"
                 className="rounded-[var(--radius-md)] border border-danger/35 bg-danger-bg p-5"

@@ -48,6 +48,8 @@ const buscaQuerySchema = z.object({
   // `Number(year)` aceitava "abc" como NaN e "1e99" inteiro. Aqui o ano so
   // passa se for inteiro dentro da faixa que a matriz cobre.
   year: z.coerce.number().int().min(PRIMEIRO_ANO).max(ultimoAno()),
+  // Preenchido so na volta da tela de escolha de versao.
+  modelId: z.string().uuid().optional(),
 });
 
 compatibilityRouter.get("/makes", async (_req, res, next) => {
@@ -83,15 +85,15 @@ compatibilityRouter.get("/", buscaRateLimiter, async (req, res, next) => {
   }
 
   try {
-    const positions = await service.findCompatibleLeds(parsed.data);
+    const positions = await service.findCompatibleLeds(parsed.data, parsed.data.modelId);
     res.json({ positions });
   } catch (error) {
     if (error instanceof VehicleNotFoundError) {
       res.status(404).json({ error: error.message });
       return;
     }
-    // 409: o veiculo existe, mas as versoes divergem na iluminacao. Devolve os
-    // nomes para a tela oferecer a escolha em vez de arriscar o LED errado.
+    // 409: o veiculo existe, mas as versoes divergem na iluminacao. Devolve
+    // cada versao com a iluminacao dela para a tela oferecer a escolha.
     if (error instanceof AmbiguousVehicleModelError) {
       res.status(409).json({ error: error.message, candidates: error.candidates });
       return;

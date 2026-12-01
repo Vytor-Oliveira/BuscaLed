@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
-import type { PositionCompatibility } from "../api/compatibility";
+import type { PositionCompatibility, VersaoDoVeiculo } from "../api/compatibility";
 import Resultado from "./Resultado";
 import { mockarApi, renderizarComProvedores, SEM_SESSAO, sessaoDe } from "../test/render";
 
@@ -354,5 +354,113 @@ describe("Resultado", () => {
 
     const parametros = new URLSearchParams(ROTA.split("?")[1]);
     expect([...parametros.keys()].sort()).toEqual(["make", "model", "year"]);
+  });
+});
+
+// Caso real do Tiguan 2019: duas linhas da matriz, as duas chamadas "TIGUAN",
+// com farol alto e neblina diferentes. O farol baixo bate nas duas, e a placa
+// so esta preenchida numa — lacuna da planilha, nao diferenca entre os carros.
+const VERSOES: VersaoDoVeiculo[] = [
+  {
+    id: "11111111-1111-4111-8111-111111111111",
+    model: "TIGUAN",
+    yearStart: 2016,
+    yearEnd: 9999,
+    positions: [
+      { position: "FAROL_BAIXO", socketCodes: ["H7"] },
+      { position: "FAROL_ALTO", socketCodes: ["H1"] },
+      { position: "NEBLINA", socketCodes: ["H3"] },
+      { position: "PLACA", socketCodes: ["W5W"] },
+    ],
+  },
+  {
+    id: "22222222-2222-4222-8222-222222222222",
+    model: "TIGUAN",
+    yearStart: 2018,
+    yearEnd: 2020,
+    positions: [
+      { position: "FAROL_BAIXO", socketCodes: ["H7"] },
+      { position: "FAROL_ALTO", socketCodes: ["H7"] },
+      { position: "NEBLINA", socketCodes: ["HB4"] },
+    ],
+  },
+];
+
+function montarVersoes(): string[] {
+  let consultas = 0;
+  const chamadas = mockarApi((caminho) => {
+    if (caminho === "/auth/me") {
+      return SEM_SESSAO;
+    }
+    if (caminho === "/compatibility") {
+      consultas += 1;
+      // A primeira volta sem versao escolhida; a segunda ja leva o modelId.
+      return consultas === 1
+        ? {
+            ok: false,
+            status: 409,
+            corpo: { error: "Selecione a versão exata.", candidates: VERSOES },
+          }
+        : { ok: true, status: 200, corpo: { positions: [comProduto] } };
+    }
+    return { ok: true, status: 200, corpo: {} };
+  });
+
+  renderizarComProvedores(
+    <Routes>
+      <Route path="/resultado" element={<Resultado />} />
+      <Route path="/" element={<p>Página inicial</p>} />
+    </Routes>,
+    { rota: ROTA }
+  );
+  return chamadas;
+}
+
+describe("Resultado — carro com mais de uma versão", () => {
+  it("pergunta qual é a versão em vez de mostrar erro", async () => {
+    montarVersoes();
+
+    expect(await screen.findByText(/Esse carro teve 2 versões/)).toBeInTheDocument();
+    expect(
+      screen.queryByText("Não conseguimos carregar a compatibilidade")
+    ).not.toBeInTheDocument();
+  });
+
+  // O que separa as versoes e o que a pessoa consegue conferir na lampada.
+  // Repetir as posicoes iguais so faria o card crescer sem ajudar a escolher.
+  it("mostra só as posições em que as versões diferem", async () => {
+    montarVersoes();
+
+    await screen.findByText(/Esse carro teve 2 versões/);
+    expect(screen.getAllByText("Farol alto")).toHaveLength(2);
+    expect(screen.getAllByText("Neblina")).toHaveLength(2);
+    expect(screen.queryByText("Farol baixo")).not.toBeInTheDocument();
+    // Posicao preenchida numa versao so: lacuna da planilha, nao divergencia.
+    expect(screen.queryByText("Luz da placa")).not.toBeInTheDocument();
+  });
+
+  // As duas linhas da matriz se chamam "TIGUAN": sem a faixa de anos e as
+  // lampadas, os dois cartoes ficariam identicos.
+  it("distingue versões de nome igual pela faixa de anos e pelas lâmpadas", async () => {
+    montarVersoes();
+
+    expect(await screen.findByText("De 2016 em diante")).toBeInTheDocument();
+    expect(screen.getByText("2018 a 2020")).toBeInTheDocument();
+    expect(screen.getByText("H1")).toBeInTheDocument();
+    expect(screen.getByText("HB4")).toBeInTheDocument();
+  });
+
+  it("busca de novo pela versão escolhida, identificada por id", async () => {
+    const chamadas = montarVersoes();
+
+    const cartao = (await screen.findByText("2018 a 2020")).closest("button");
+    fireEvent.click(cartao as HTMLButtonElement);
+
+    await waitFor(() => {
+      expect(
+        chamadas.some((c) => c.includes("modelId=22222222-2222-4222-8222-222222222222"))
+      ).toBe(true);
+    });
+    expect(await screen.findByRole("heading", { name: "Farol baixo" })).toBeInTheDocument();
   });
 });

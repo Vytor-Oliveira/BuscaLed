@@ -44,10 +44,10 @@ export const ROTULO_POSICAO: Record<LightingPosition, string> = {
   LANTERNA_TRASEIRA: "Lanterna traseira",
   PISCA_TRASEIRO: "Pisca traseiro",
   LUZ_FREIO: "Luz de freio",
-  RE: "Ré",
+  RE: "Luz de ré",
   TETO: "Teto",
-  PLACA: "Placa",
-  DRL: "DRL",
+  PLACA: "Luz da placa",
+  DRL: "DRL (luz diurna)",
 };
 
 export interface VehicleModelOption {

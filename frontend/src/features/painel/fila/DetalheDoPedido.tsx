@@ -111,12 +111,12 @@ export function DetalheDoPedido({ ticket, onFechar, onTrocar }: Readonly<Props>)
                   <span className="text-muted">Não informado — contato por e-mail.</span>
                 )}
               </Dado>
-              <Dado Icone={Car} rotulo="Veículo da busca">
+              <Dado Icone={Car} rotulo="Carro da busca">
                 {ticket.vehicle ? (
                   `${ticket.vehicle.make} ${ticket.vehicle.model} ${ticket.vehicle.year}`
                 ) : (
                   <span className="text-muted">
-                    Pedido criado antes de o veículo passar a ser guardado.
+                    Pedido criado antes de o carro passar a ser guardado.
                   </span>
                 )}
               </Dado>

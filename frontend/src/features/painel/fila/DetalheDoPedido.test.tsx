@@ -64,7 +64,7 @@ function noDetalhe() {
 }
 
 describe("DetalheDoPedido", () => {
-  it("abre com os dados do cliente, veículo e itens", async () => {
+  it("abre com os dados do cliente, carro e itens", async () => {
     montar([ticket()]);
 
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
@@ -85,12 +85,12 @@ describe("DetalheDoPedido", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("explica o pedido sem veículo em vez de mostrar um traço solto", async () => {
+  it("explica o pedido sem carro em vez de mostrar um traço solto", async () => {
     montar([ticket({ vehicle: null })]);
 
     await screen.findByRole("dialog");
     expect(
-      noDetalhe().getByText(/antes de o veículo passar a ser guardado/)
+      noDetalhe().getByText(/antes de o carro passar a ser guardado/)
     ).toBeInTheDocument();
   });
 

@@ -75,7 +75,7 @@ function Sucesso({ ticket }: Readonly<{ ticket: Ticket }>) {
             to="/"
             className="inline-flex h-11 items-center rounded-[var(--radius-sm)] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink shadow-sm"
           >
-            Buscar outro veículo
+            Buscar outro carro
           </Link>
         </div>
       </div>
@@ -131,10 +131,10 @@ export default function Reserva() {
               Sua reserva está vazia
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
-              Busque o seu veículo e escolha um modelo nas posições que você quer trocar.
+              Busque o seu carro e escolha um modelo nas posições que você quer trocar.
             </p>
             <Button className="mt-6" Icone={ArrowLeft} onClick={() => navigate("/")}>
-              Buscar meu veículo
+              Buscar meu carro
             </Button>
           </div>
         </main>

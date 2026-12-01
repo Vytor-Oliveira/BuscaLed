@@ -79,7 +79,7 @@ export default function Resultado() {
 
   const salvar = useMutation({
     mutationFn: () => addVehicleByDetails(make, model, year),
-    onSuccess: () => toast.sucesso("Veículo salvo na garagem."),
+    onSuccess: () => toast.sucesso("Carro salvo na garagem."),
     onError: (erro) =>
       toast.erro(
         "Não foi possível salvar",
@@ -108,10 +108,10 @@ export default function Resultado() {
               Faltou dizer qual carro
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
-              Este endereço precisa de marca, modelo e ano. Volte e informe o veículo.
+              Este endereço precisa de marca, modelo e ano. Volte e informe o carro.
             </p>
             <Button className="mt-6" onClick={() => navigate("/")} Icone={ArrowLeft}>
-              Buscar meu veículo
+              Buscar meu carro
             </Button>
           </div>
         </main>
@@ -141,7 +141,7 @@ export default function Resultado() {
           className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted hover:text-ink"
         >
           <ArrowLeft aria-hidden className="size-4" />
-          Trocar de veículo
+          Trocar de carro
         </Link>
 
         <header className="mt-4 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
@@ -197,7 +197,7 @@ export default function Resultado() {
                   <PackageX aria-hidden className="size-7" />
                 </span>
                 <h2 className="mt-5 text-xl font-bold tracking-[-0.02em] text-ink">
-                  Ainda não temos esse veículo na matriz
+                  Ainda não temos esse carro na matriz
                 </h2>
                 <p className="mx-auto mt-2 max-w-[48ch] text-[14.5px] leading-relaxed text-muted">
                   O {make} {model} {year} não está cadastrado. Isso não quer dizer que não
@@ -205,7 +205,7 @@ export default function Resultado() {
                   esse ano ou essa versão.
                 </p>
                 <Button className="mt-6" onClick={() => navigate("/")} Icone={ArrowLeft}>
-                  Tentar outro veículo
+                  Tentar outro carro
                 </Button>
               </div>
             )}

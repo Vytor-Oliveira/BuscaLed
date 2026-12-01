@@ -38,7 +38,7 @@ export function interpretarFalhaDePlaca(erro: unknown): FalhaPlaca {
   if (!(erro instanceof ApiError)) {
     return {
       motivo: "desconhecido",
-      mensagem: "Não conseguimos consultar a placa agora. Informe o veículo abaixo.",
+      mensagem: "Não conseguimos consultar a placa agora. Informe o carro abaixo.",
     };
   }
 
@@ -53,7 +53,7 @@ export function interpretarFalhaDePlaca(erro: unknown): FalhaPlaca {
     case 404:
       return {
         motivo: "nao-encontrada",
-        mensagem: "Não achamos essa placa. Confira os caracteres ou informe o veículo abaixo.",
+        mensagem: "Não achamos essa placa. Confira os caracteres ou informe o carro abaixo.",
       };
     case 403:
       return {
@@ -63,22 +63,22 @@ export function interpretarFalhaDePlaca(erro: unknown): FalhaPlaca {
     case 503:
       return {
         motivo: "indisponivel",
-        mensagem: "A consulta por placa está fora do ar. Informe o veículo abaixo.",
+        mensagem: "A consulta por placa está fora do ar. Informe o carro abaixo.",
       };
     case 504:
       return {
         motivo: "demorou",
-        mensagem: "A consulta por placa demorou demais. Informe o veículo abaixo.",
+        mensagem: "A consulta por placa demorou demais. Informe o carro abaixo.",
       };
     case 0:
       return {
         motivo: "rede",
-        mensagem: "Sem conexão com o servidor. Informe o veículo abaixo.",
+        mensagem: "Sem conexão com o servidor. Informe o carro abaixo.",
       };
     default:
       return {
         motivo: "desconhecido",
-        mensagem: erro.message || "Não conseguimos consultar a placa. Informe o veículo abaixo.",
+        mensagem: erro.message || "Não conseguimos consultar a placa. Informe o carro abaixo.",
       };
   }
 }

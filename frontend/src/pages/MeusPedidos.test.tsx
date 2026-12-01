@@ -68,7 +68,7 @@ describe("MeusPedidos", () => {
     expect(naLista().getByText("2x")).toBeInTheDocument();
   });
 
-  it("mostra o veículo da busca que originou o pedido", async () => {
+  it("mostra o carro da busca que originou o pedido", async () => {
     montar([ticket()]);
 
     expect(await screen.findByText("VOLKSWAGEN GOL 2018")).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { MessageCircle, PackageSearch, ShieldCheck } from "lucide-react";
+import { PackageSearch, ShieldCheck } from "lucide-react";
 import { SeletorVeiculo, type VeiculoEscolhido } from "../features/busca/SeletorVeiculo";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
@@ -18,17 +18,17 @@ const PASSOS = [
   {
     titulo: "Informe o carro",
     texto:
-      "Digite a placa ou escolha marca, modelo e ano. Se a consulta por placa falhar, o caminho manual assume na hora.",
+      "Digite a placa ou escolha marca, modelo e ano. Se não encontrarmos pela placa, você escolhe marca, modelo e ano.",
   },
   {
     titulo: "Veja posição por posição",
     texto:
-      "Farol baixo, alto, neblina, lanterna — cada posição com o encaixe dela e os modelos que servem, com estoque à vista.",
+      "Farol baixo, alto, neblina, lanterna — cada posição com o tipo de lâmpada dela e os modelos que servem, com a disponibilidade atualizada.",
   },
   {
     titulo: "Gere a reserva",
     texto:
-      "O representante recebe o pedido, confirma o que tem e fala com você no WhatsApp. Reserva não é compra.",
+      "Entre na sua conta e gere a reserva. O representante da Shocklight recebe o pedido, confirma o que tem e fala com você no WhatsApp. Reserva não é compra.",
   },
 ];
 
@@ -36,7 +36,7 @@ const DUVIDAS = [
   {
     pergunta: "Vocês guardam a minha placa?",
     resposta:
-      "Não. A placa é usada apenas na consulta que descobre marca, modelo e ano do veículo, e é descartada em seguida. Ela não é salva no banco de dados, não vai para a barra de endereço e não aparece em nenhum registro do sistema.",
+      "Não. A placa é usada apenas na consulta que descobre marca, modelo e ano do carro e não é guardada. Ela não é salva no banco de dados e não vai para a barra de endereço.",
   },
   {
     pergunta: "Gerar uma reserva já é comprar?",
@@ -51,7 +51,12 @@ const DUVIDAS = [
   {
     pergunta: "Preciso de conta para pesquisar?",
     resposta:
-      "Não. A busca de compatibilidade é aberta. A conta só é necessária para salvar veículos na garagem e para gerar uma reserva, porque o representante precisa saber com quem falar.",
+      "Não. A busca de compatibilidade é aberta. A conta só é necessária para salvar carros na garagem e para gerar uma reserva, porque o representante precisa saber com quem falar.",
+  },
+  {
+    pergunta: "Como é o contato depois da reserva?",
+    resposta:
+      "O contato é feito por WhatsApp pelo representante da Shocklight, depois que você gera a reserva.",
   },
 ];
 
@@ -83,8 +88,8 @@ export default function Landing() {
                 Descubra qual LED serve no seu carro
               </h1>
               <p className="mt-4 max-w-[42ch] text-[clamp(1rem,2.2vw,1.15rem)] leading-relaxed text-muted">
-                O mesmo carro usa encaixes diferentes no farol baixo, no alto e na neblina.
-                A gente devolve a matriz inteira — inclusive onde ainda não existe produto.
+                O mesmo carro usa tipos de lâmpada diferentes no farol baixo, no alto e na
+                neblina (como H4 ou H7). Aqui você vê o LED certo para cada um.
               </p>
 
               <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
@@ -93,7 +98,8 @@ export default function Landing() {
                   <div>
                     <dt className="text-[14px] font-semibold text-ink">Resposta por posição</dt>
                     <dd className="mt-0.5 text-[13.5px] leading-snug text-muted">
-                      Não é "serve no seu carro". É qual serve em cada farol.
+                      Em vez de só dizer que serve no seu carro, mostramos qual LED vai em
+                      cada farol.
                     </dd>
                   </div>
                 </div>
@@ -102,7 +108,8 @@ export default function Landing() {
                   <div>
                     <dt className="text-[14px] font-semibold text-ink">Placa descartada</dt>
                     <dd className="mt-0.5 text-[13.5px] leading-snug text-muted">
-                      Consultamos e jogamos fora. Nunca é salva.
+                      Consultamos para descobrir marca, modelo e ano e não guardamos a sua
+                      placa.
                     </dd>
                   </div>
                 </div>
@@ -118,7 +125,7 @@ export default function Landing() {
         {/* Sequência real, então os números carregam informação. */}
         <section id="como-funciona" className="container-app scroll-mt-20 py-16 lg:py-20">
           <h2 className="max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold tracking-[-0.025em] text-ink">
-            Três passos, do carro ao representante
+            Três passos, do carro à reserva
           </h2>
 
           <ol className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
@@ -162,7 +169,7 @@ export default function Landing() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold tracking-[-0.025em] text-ink">
-                  As posições que a matriz cobre
+                  As posições que cobrimos
                 </h2>
                 <p className="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
                   Cada posição tem o próprio encaixe. É por isso que a resposta vem
@@ -208,12 +215,7 @@ export default function Landing() {
                 Dúvidas frequentes
               </h2>
               <p className="mt-3 max-w-[38ch] text-[14.5px] leading-relaxed text-muted">
-                As quatro perguntas que aparecem sempre — respondidas sem rodeio.
-              </p>
-              <p className="mt-6 inline-flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-line bg-surface px-3.5 py-3 text-[13.5px] leading-snug text-muted">
-                <MessageCircle aria-hidden className="mt-px size-4 shrink-0 text-brand-600" />
-                O contato é por WhatsApp, feito pelo representante depois que você
-                gera a reserva.
+                As perguntas que aparecem sempre — respondidas sem rodeio.
               </p>
             </div>
 

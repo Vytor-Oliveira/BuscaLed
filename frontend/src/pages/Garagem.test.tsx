@@ -55,11 +55,11 @@ function montar(
 }
 
 function naLista() {
-  return within(screen.getByRole("list", { name: "Veículos salvos" }));
+  return within(screen.getByRole("list", { name: "Carros salvos" }));
 }
 
 describe("Garagem", () => {
-  it("lista os veículos salvos sem mostrar placa", async () => {
+  it("lista os carros salvos sem mostrar placa", async () => {
     montar([veiculo()]);
 
     expect(await screen.findByText("VOLKSWAGEN GOL")).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe("Garagem", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("liga cada veículo à compatibilidade dele", async () => {
+  it("liga cada carro à compatibilidade dele", async () => {
     montar([veiculo()]);
 
     const link = await screen.findByRole("link", { name: /Ver LEDs compatíveis/ });
@@ -88,7 +88,7 @@ describe("Garagem", () => {
 
     expect(await screen.findByText("Sua garagem está vazia")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Adicionar meu primeiro veículo/ })
+      screen.getByRole("button", { name: /Adicionar meu primeiro carro/ })
     ).toBeInTheDocument();
   });
 
@@ -141,14 +141,14 @@ describe("Garagem", () => {
     montar([veiculo()]);
 
     await screen.findByText("VOLKSWAGEN GOL");
-    fireEvent.click(screen.getByRole("button", { name: /Adicionar veículo/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Adicionar carro/ }));
 
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Pela placa" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Marca, modelo e ano" })).toBeInTheDocument();
   });
 
-  it("salva veículo pela placa", async () => {
+  it("salva carro pela placa", async () => {
     const chamadas = montar([], (caminho, init) =>
       caminho === "/garage" && init?.method === "POST"
         ? { ok: true, status: 201, corpo: { vehicle: veiculo() } }
@@ -156,7 +156,7 @@ describe("Garagem", () => {
     );
 
     await screen.findByText("Sua garagem está vazia");
-    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro veículo/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro carro/ }));
     await screen.findByRole("dialog");
 
     fireEvent.change(screen.getByLabelText("Placa"), { target: { value: "ABC1D23" } });
@@ -169,7 +169,7 @@ describe("Garagem", () => {
     const chamadas = montar([]);
 
     await screen.findByText("Sua garagem está vazia");
-    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro veículo/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro carro/ }));
     await screen.findByRole("dialog");
 
     fireEvent.change(screen.getByLabelText("Placa"), { target: { value: "AB" } });
@@ -188,7 +188,7 @@ describe("Garagem", () => {
     );
 
     await screen.findByText("Sua garagem está vazia");
-    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro veículo/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Adicionar meu primeiro carro/ }));
     await screen.findByRole("dialog");
 
     fireEvent.change(screen.getByLabelText("Placa"), { target: { value: "ABC1D23" } });

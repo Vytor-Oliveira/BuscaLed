@@ -139,7 +139,7 @@ describe("Resultado", () => {
     expect(screen.getByText("S14X H4")).toBeInTheDocument();
   });
 
-  it("mostra o veículo identificado no cabeçalho", async () => {
+  it("mostra o carro identificado no cabeçalho", async () => {
     montar([comProduto]);
 
     expect(
@@ -221,7 +221,7 @@ describe("Resultado", () => {
     };
     montar([torpedo]);
 
-    await screen.findByRole("heading", { name: "Placa" });
+    await screen.findByRole("heading", { name: "Luz da placa" });
     expect(screen.getByText("a unidade")).toBeInTheDocument();
     // O aviso geral do par não pode aparecer numa lista que tem avulso.
     expect(screen.queryByText(/Cada kit já vem com/)).not.toBeInTheDocument();
@@ -304,11 +304,11 @@ describe("Resultado", () => {
     expect(document.body.textContent).not.toMatch(/custo/i);
   });
 
-  it("mostra o 404 do motor quando o veículo não está na matriz", async () => {
-    montar([], { status: 404, corpo: { error: "Veículo não cadastrado." } });
+  it("mostra o 404 do motor quando o carro não está na matriz", async () => {
+    montar([], { status: 404, corpo: { error: "Carro não cadastrado." } });
 
     expect(
-      await screen.findByText("Ainda não temos esse veículo na matriz")
+      await screen.findByText("Ainda não temos esse carro na matriz")
     ).toBeInTheDocument();
   });
 

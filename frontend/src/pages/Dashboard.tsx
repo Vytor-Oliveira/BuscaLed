@@ -131,7 +131,7 @@ export default function Dashboard() {
         <Kpi
           rotulo="Buscas sem resultado"
           valor={formatarInteiro(resumo?.totals.searchesWithoutResult ?? 0)}
-          apoio="Veículo procurado que a matriz não cobre."
+          apoio="Carro procurado que a matriz não cobre."
           carregando={carregando}
         />
       </div>
@@ -161,7 +161,7 @@ export default function Dashboard() {
           acao={{ para: "/painel/estoque", rotulo: "Catálogo" }}
         />
         <Ranking
-          titulo="Veículos mais buscados"
+          titulo="Carros mais buscados"
           descricao="O trecho claro é a lacuna da matriz: busca que não achou nada."
           linhas={veiculos}
           sufixo="buscas"

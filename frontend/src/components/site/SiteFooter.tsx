@@ -7,14 +7,16 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-line bg-surface">
       <div className="container-app flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <Marca />
+          <Link to="/" aria-label="BuscaLED, página inicial" className="inline-flex">
+            <Marca tamanho="sm" />
+          </Link>
           <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
-            Motor de compatibilidade de iluminação automotiva LED. Catálogo e matriz de
-            aplicação fornecidos pela Shocklight.
+            Motor de compatibilidade de iluminação automotiva LED. Catálogo e tabela de
+            compatibilidade fornecidos pela Shocklight.
           </p>
           <p className="mt-4 inline-flex items-start gap-2 text-[12.5px] leading-snug text-muted">
             <ShieldCheck aria-hidden className="mt-px size-4 shrink-0 text-success" />
-            Sua placa nunca é armazenada em nenhuma etapa.
+            Não guardamos a sua placa.
           </p>
         </div>
 

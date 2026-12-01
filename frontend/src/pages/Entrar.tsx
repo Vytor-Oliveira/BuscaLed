@@ -1,6 +1,6 @@
 import { useCallback, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { CheckCircle2, Eye, EyeOff, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, ShieldCheck, Sparkles } from "lucide-react";
 import { ApiError } from "../api/client";
 import { registrar, reenviarConfirmacao } from "../api/auth";
 import { useAuth, type UserRole } from "../auth/AuthContext";
@@ -132,14 +132,7 @@ export default function Entrar() {
           className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-accent-500/20 blur-3xl"
         />
         <Link to="/" aria-label="BuscaLED, página inicial" className="relative">
-          <span className="inline-flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-[var(--radius-sm)] bg-white/10 text-accent-400">
-              <Lightbulb aria-hidden className="size-5" />
-            </span>
-            <span className="text-[18px] font-bold tracking-[-0.02em] text-white">
-              Busca<span className="text-accent-400">LED</span>
-            </span>
-          </span>
+          <Marca tamanho="lg" emFundoEscuro />
         </Link>
 
         <div className="relative max-w-sm">
@@ -150,11 +143,11 @@ export default function Entrar() {
               para um azul quase igual a este fundo fixo, e o texto sumia. */}
           <p className="mt-4 text-[15px] leading-relaxed text-brand-200">
             Farol baixo, alto, neblina e lanterna usam encaixes diferentes no mesmo
-            carro. Entre para salvar seus veículos e acompanhar seus pedidos.
+            carro. Entre para salvar seus carros e acompanhar seus pedidos.
           </p>
           <ul className="mt-8 space-y-3.5">
             {[
-              { Icone: ShieldCheck, texto: "Sua placa nunca é armazenada." },
+              { Icone: ShieldCheck, texto: "Não guardamos a sua placa." },
               { Icone: Sparkles, texto: "Garagem virtual com seus carros salvos." },
               { Icone: CheckCircle2, texto: "Acompanhamento de cada reserva." },
             ].map(({ Icone, texto }) => (
@@ -167,7 +160,7 @@ export default function Entrar() {
         </div>
 
         <p className="relative text-[12.5px] text-brand-200">
-          Catálogo e matriz de aplicação fornecidos pela Shocklight.
+          Catálogo e tabela de compatibilidade fornecidos pela Shocklight.
         </p>
       </aside>
 

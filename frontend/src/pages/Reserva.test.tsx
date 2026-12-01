@@ -62,7 +62,7 @@ function corpoEnviado(init?: RequestInit): Record<string, unknown> {
 }
 
 describe("Reserva", () => {
-  it("resume o que foi escolhido e o veículo", async () => {
+  it("resume o que foi escolhido e o carro", async () => {
     montar();
 
     expect(await screen.findByText("Ultraled Infinity H4")).toBeInTheDocument();
@@ -140,7 +140,7 @@ describe("Reserva", () => {
     expect(screen.getByText(/ainda não têm preço no catálogo/)).toBeInTheDocument();
   });
 
-  it("envia o pedido com os itens escolhidos e o veículo", async () => {
+  it("envia o pedido com os itens escolhidos e o carro", async () => {
     let enviado: RequestInit | undefined;
     mockarApi((caminho, init) => {
       if (caminho === "/auth/me") {
@@ -260,7 +260,7 @@ describe("Reserva", () => {
     expect(await screen.findByText("Sem estoque.")).toBeInTheDocument();
   });
 
-  it("manda buscar veículo quando não há seleção", async () => {
+  it("manda buscar carro quando não há seleção", async () => {
     montar({ veiculo: null, itens: [] });
 
     expect(await screen.findByText("Sua reserva está vazia")).toBeInTheDocument();

@@ -148,13 +148,13 @@ export default function MeusPedidos() {
               Você ainda não gerou nenhuma reserva
             </h2>
             <p className="mx-auto mt-1.5 max-w-[44ch] text-[14px] leading-relaxed text-muted">
-              Busque o seu veículo, escolha os LEDs por posição e gere a primeira reserva.
+              Busque o seu carro, escolha os LEDs por posição e gere a primeira reserva.
             </p>
             <Link
               to="/"
               className="mt-6 inline-flex h-11 items-center rounded-[var(--radius-sm)] bg-brand-600 px-5 text-sm font-semibold text-on-brand shadow-sm dark:text-[#07111c]"
             >
-              Buscar meu veículo
+              Buscar meu carro
             </Link>
           </div>
         )}

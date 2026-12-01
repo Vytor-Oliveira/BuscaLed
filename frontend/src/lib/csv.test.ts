@@ -32,7 +32,7 @@ describe("paraCsv", () => {
     // abriria tudo numa coluna só.
     const linhas = paraCsv([ticket()]).split("\r\n");
     expect(linhas[0]).toBe(
-      '"Ticket";"Cliente";"Telefone";"Veículo";"Produtos";"Data";"Status"'
+      '"Ticket";"Cliente";"Telefone";"Carro";"Produtos";"Data";"Status"'
     );
     expect(linhas[1].split(";")).toHaveLength(7);
   });
@@ -58,12 +58,12 @@ describe("paraCsv", () => {
     }
   });
 
-  it("deixa o veículo em branco quando o pedido não tem", () => {
+  it("deixa o carro em branco quando o pedido não tem", () => {
     const linhas = paraCsv([ticket({ vehicle: null })]).split("\r\n");
     expect(linhas[1]).toContain(';"";');
   });
 
-  it("traz marca, modelo e ano quando o pedido tem veículo", () => {
+  it("traz marca, modelo e ano quando o pedido tem carro", () => {
     expect(paraCsv([ticket()])).toContain('"VOLKSWAGEN GOL 2018"');
   });
 

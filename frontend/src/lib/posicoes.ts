@@ -41,7 +41,7 @@ export const META_POSICAO: Record<LightingPosition, Metadados> = {
     icone: Sun,
     grupo: "dianteira",
     emPar: true,
-    explicacao: "O farol alto, de estrada escura e sem movimento à frente.",
+    explicacao: "Para estrada escura e sem carros à frente.",
   },
   NEBLINA: {
     icone: CloudFog,

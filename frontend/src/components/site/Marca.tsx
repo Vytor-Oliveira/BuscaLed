@@ -1,40 +1,53 @@
-import { Lightbulb } from "lucide-react";
+import { useTema } from "../../app/theme";
 import { cn } from "../../lib/cn";
 
-const TAMANHOS = {
-  sm: { caixa: "size-7", icone: "size-4", texto: "text-[15px]" },
-  md: { caixa: "size-8", icone: "size-4.5", texto: "text-[17px]" },
-  lg: { caixa: "size-10", icone: "size-5.5", texto: "text-xl" },
-} as const;
+/** Altura em px por tamanho; a largura sai da proporção do arquivo. */
+const ALTURAS = { sm: 40, md: 44, lg: 56 } as const;
+
+/** 1560x535 nos dois arquivos de logo. */
+const PROPORCAO = 1560 / 535;
 
 /**
- * "BuscaLED" com o LED em peso e cor. O ícone de lâmpada é compromisso de
- * marca registrado em PRODUCT.md.
+ * A logo do BuscaLED. São dois arquivos: o transparente serve no escuro, e o
+ * de fundo escuro serve no claro — este já traz a placa impressa, por isso o
+ * canto arredondado, senão vira um retângulo preto solto sobre a página.
  */
 export function Marca({
   className,
   tamanho = "md",
+  emFundoEscuro = false,
 }: Readonly<{
   className?: string;
   tamanho?: "sm" | "md" | "lg";
+  /** Para superfícies que já são escuras em qualquer tema, como o painel do login. */
+  emFundoEscuro?: boolean;
 }>) {
-  const { caixa, icone, texto } = TAMANHOS[tamanho];
+  const { tema } = useTema();
+  const altura = ALTURAS[tamanho];
+  const largura = Math.round(altura * PROPORCAO);
+  const transparente = emFundoEscuro || tema === "escuro";
+  const arquivo = transparente
+    ? "logo-buscaled-transparente"
+    : "logo-buscaled-fundo-escuro";
 
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span
-        aria-hidden
-        className={cn(
-          "grid shrink-0 place-items-center rounded-[var(--radius-sm)] bg-brand-600",
-          "text-accent-400 shadow-sm",
-          caixa
-        )}
-      >
-        <Lightbulb className={icone} />
-      </span>
-      <span className={cn("font-bold tracking-[-0.02em] text-ink", texto)}>
-        Busca<span className="text-brand-600">LED</span>
-      </span>
-    </span>
+    <picture
+      className={cn(
+        "inline-flex shrink-0",
+        !transparente && "overflow-hidden rounded-[10px]",
+        className
+      )}
+    >
+      <source srcSet={`/logo/${arquivo}.webp`} type="image/webp" />
+      <img
+        src={`/logo/${arquivo}.png`}
+        alt="BuscaLED"
+        width={largura}
+        height={altura}
+        loading="eager"
+        decoding="async"
+        className="block"
+      />
+    </picture>
   );
 }

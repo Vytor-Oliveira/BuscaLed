@@ -83,7 +83,7 @@ describe("Dashboard", () => {
     );
   });
 
-  it("destaca quantas buscas do veículo não acharam LED, que é a lacuna da matriz", async () => {
+  it("destaca quantas buscas do carro não acharam LED, que é a lacuna da matriz", async () => {
     montar({ summary: resumo() });
 
     await screen.findByText("VOLKSWAGEN GOL");

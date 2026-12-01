@@ -62,7 +62,7 @@ export function GraficoBuscas({ dados }: Readonly<Props>) {
       <div className="grid h-56 place-items-center rounded-[var(--radius-sm)] bg-sunken">
         <p className="max-w-[34ch] px-4 text-center text-[13.5px] leading-snug text-muted">
           Nenhuma busca de compatibilidade neste período. O gráfico aparece quando
-          alguém consultar um veículo.
+          alguém consultar um carro.
         </p>
       </div>
     );

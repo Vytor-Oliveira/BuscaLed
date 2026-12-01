@@ -52,14 +52,14 @@ describe("Landing", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Descubra qual LED serve no seu carro/ })
     ).toBeInTheDocument();
-    expect(screen.getByText(/encaixes diferentes no farol baixo/)).toBeInTheDocument();
+    expect(screen.getByText(/tipos de lâmpada diferentes no farol baixo/)).toBeInTheDocument();
   });
 
   it("põe o buscador na primeira dobra, não como âncora", () => {
     montar();
 
     // O campo de placa existe na carga inicial da página.
-    expect(screen.getByLabelText("Placa do veículo")).toBeInTheDocument();
+    expect(screen.getByLabelText("Placa do carro")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Buscar" })).toBeInTheDocument();
   });
 
@@ -78,7 +78,7 @@ describe("Landing", () => {
   it("recusa placa com tamanho inválido em vez de buscar", () => {
     const chamadas = montar();
 
-    fireEvent.change(screen.getByLabelText("Placa do veículo"), {
+    fireEvent.change(screen.getByLabelText("Placa do carro"), {
       target: { value: "ABC" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Buscar" }));
@@ -89,7 +89,7 @@ describe("Landing", () => {
 
   it("aceita placa Mercosul e placa antiga", () => {
     montar();
-    const campo = screen.getByLabelText("Placa do veículo");
+    const campo = screen.getByLabelText("Placa do carro");
 
     for (const placa of ["ABC1D23", "ABC1234"]) {
       fireEvent.change(campo, { target: { value: placa } });
@@ -106,7 +106,7 @@ describe("Landing", () => {
         : undefined
     );
 
-    fireEvent.change(screen.getByLabelText("Placa do veículo"), {
+    fireEvent.change(screen.getByLabelText("Placa do carro"), {
       target: { value: "ABC1D23" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Buscar" }));
@@ -127,7 +127,7 @@ describe("Landing", () => {
         : undefined
     );
 
-    fireEvent.change(screen.getByLabelText("Placa do veículo"), {
+    fireEvent.change(screen.getByLabelText("Placa do carro"), {
       target: { value: "ABC1D23" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Buscar" }));
@@ -177,13 +177,13 @@ describe("Landing", () => {
     expect(screen.getByText("Gere a reserva")).toBeInTheDocument();
   });
 
-  it("lista as treze posições que a matriz cobre", () => {
+  it("lista as treze posições que o catálogo cobre", () => {
     montar();
 
-    expect(screen.getByRole("heading", { name: /As posições que a matriz cobre/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /As posições que cobrimos/ })).toBeInTheDocument();
     expect(screen.getByText("Farol baixo")).toBeInTheDocument();
     expect(screen.getByText("Luz de freio")).toBeInTheDocument();
-    expect(screen.getByText("DRL")).toBeInTheDocument();
+    expect(screen.getByText("DRL (luz diurna)")).toBeInTheDocument();
   });
 
   it("responde as dúvidas sem inventar número nenhum", () => {
@@ -220,7 +220,7 @@ describe("Landing", () => {
       { rota: "/" }
     );
 
-    const campo = screen.getByLabelText("Placa do veículo");
+    const campo = screen.getByLabelText("Placa do carro");
     fireEvent.change(campo, { target: { value: "ABC1D23" } });
     fireEvent.click(screen.getByRole("button", { name: "Buscar" }));
 
@@ -244,7 +244,7 @@ describe("Landing", () => {
         : undefined
     );
 
-    fireEvent.change(screen.getByLabelText("Placa do veículo"), {
+    fireEvent.change(screen.getByLabelText("Placa do carro"), {
       target: { value: "ABC1D23" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Buscar" }));

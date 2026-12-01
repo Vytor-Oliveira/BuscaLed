@@ -12,10 +12,15 @@ const LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface/92 backdrop-blur-md">
+    // A arte da logo so existe para fundo escuro, entao o header carrega a
+    // paleta escura nos dois temas em vez de a marca virar um bloco colado.
+    <header
+      data-theme="dark"
+      className="sticky top-0 z-30 border-b border-line bg-surface/92 backdrop-blur-md"
+    >
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label="BuscaLED, página inicial" className="shrink-0">
-          <Marca />
+          <Marca emFundoEscuro />
         </Link>
 
         <nav aria-label="Seções do site" className="hidden items-center gap-1 lg:flex">

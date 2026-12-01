@@ -42,7 +42,7 @@ describe("Conta", () => {
     montar("user");
 
     expect(await screen.findByText("Cliente")).toBeInTheDocument();
-    expect(screen.getByText(/salva veículos e gera reservas/)).toBeInTheDocument();
+    expect(screen.getByText(/salva carros e gera reservas/)).toBeInTheDocument();
   });
 
   it("encerra a sessão e volta para a home", async () => {
@@ -80,7 +80,7 @@ describe("NaoEncontrada", () => {
     expect(await screen.findByText("Essa página não existe")).toBeInTheDocument();
     expect(screen.getByText("ERRO 404")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Buscar meu veículo/ })
+      screen.getByRole("link", { name: /Buscar meu carro/ })
     ).toBeInTheDocument();
   });
 });

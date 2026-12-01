@@ -27,6 +27,6 @@ describe("interpretarFalhaDePlaca", () => {
     const falha = interpretarFalhaDePlaca(new Error("qualquer coisa"));
 
     expect(falha.motivo).toBe("desconhecido");
-    expect(falha.mensagem).toMatch(/informe o veículo abaixo/i);
+    expect(falha.mensagem).toMatch(/informe o carro abaixo/i);
   });
 });

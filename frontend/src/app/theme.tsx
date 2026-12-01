@@ -8,27 +8,15 @@ import {
   type ReactNode,
 } from "react";
 
-export type Tema = "sistema" | "claro" | "escuro";
+export type Tema = "claro" | "escuro";
 
 interface Contexto {
   tema: Tema;
-  /** O tema que está de fato na tela agora, já resolvido. */
-  resolvido: "claro" | "escuro";
   definirTema: (tema: Tema) => void;
 }
 
 const ThemeContext = createContext<Contexto | null>(null);
 const CHAVE = "buscaled:tema";
-
-function lerSalvo(): Tema {
-  try {
-    const salvo = localStorage.getItem(CHAVE);
-    return salvo === "claro" || salvo === "escuro" ? salvo : "sistema";
-  } catch {
-    // Navegação privada ou storage bloqueado: segue o sistema.
-    return "sistema";
-  }
-}
 
 function prefereEscuro(): boolean {
   return (
@@ -37,48 +25,40 @@ function prefereEscuro(): boolean {
   );
 }
 
+/**
+ * Sem escolha salva, a primeira visita abre no tema do sistema. Dali em diante
+ * vale só o que a pessoa escolheu: não existe mais a opção de seguir o sistema,
+ * então mudar o tema do computador no meio da sessão não mexe na tela.
+ */
+function inicial(): Tema {
+  try {
+    const salvo = localStorage.getItem(CHAVE);
+    if (salvo === "claro" || salvo === "escuro") {
+      return salvo;
+    }
+  } catch {
+    // Navegação privada ou storage bloqueado: cai no tema do sistema.
+  }
+  return prefereEscuro() ? "escuro" : "claro";
+}
+
 export function ThemeProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [tema, setTema] = useState<Tema>(lerSalvo);
-  const [sistemaEscuro, setSistemaEscuro] = useState(prefereEscuro);
+  const [tema, setTema] = useState<Tema>(inicial);
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!mq) {
-      return;
-    }
-    const aoTrocar = (e: MediaQueryListEvent) => setSistemaEscuro(e.matches);
-    mq.addEventListener("change", aoTrocar);
-    return () => mq.removeEventListener("change", aoTrocar);
-  }, []);
-
-  // O CSS resolve "sistema" sozinho pelo prefers-color-scheme, então sem
-  // escolha manual o atributo sai do html em vez de ser fixado.
-  useEffect(() => {
-    const raiz = document.documentElement;
-    if (tema === "sistema") {
-      delete raiz.dataset.theme;
-    } else {
-      raiz.dataset.theme = tema === "escuro" ? "dark" : "light";
-    }
+    document.documentElement.dataset.theme = tema === "escuro" ? "dark" : "light";
   }, [tema]);
 
   const definirTema = useCallback((novo: Tema) => {
     setTema(novo);
     try {
-      if (novo === "sistema") {
-        localStorage.removeItem(CHAVE);
-      } else {
-        localStorage.setItem(CHAVE, novo);
-      }
+      localStorage.setItem(CHAVE, novo);
     } catch {
       // Preferência não persistida é aceitável; a sessão atual já trocou.
     }
   }, []);
 
-  const valor = useMemo<Contexto>(() => {
-    const doSistema = sistemaEscuro ? "escuro" : "claro";
-    return { tema, resolvido: tema === "sistema" ? doSistema : tema, definirTema };
-  }, [tema, sistemaEscuro, definirTema]);
+  const valor = useMemo<Contexto>(() => ({ tema, definirTema }), [tema, definirTema]);
 
   return <ThemeContext.Provider value={valor}>{children}</ThemeContext.Provider>;
 }

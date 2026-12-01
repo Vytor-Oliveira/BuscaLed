@@ -27,7 +27,7 @@ export default function Garagem() {
   const remover = useMutation({
     mutationFn: (id: string) => removeVehicle(id),
     onSuccess: () => {
-      toast.sucesso("Veículo removido da garagem.");
+      toast.sucesso("Carro removido da garagem.");
       void clienteDeConsulta.invalidateQueries({ queryKey: ["garagem"] });
       setRemovendo(null);
     },
@@ -51,11 +51,11 @@ export default function Garagem() {
               Minha garagem
             </h1>
             <p className="mt-1.5 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
-              Seus veículos salvos. A placa não fica guardada aqui — só marca, modelo e ano.
+              Seus carros salvos. A placa não fica guardada aqui — só marca, modelo e ano.
             </p>
           </div>
           <Button Icone={Plus} onClick={() => setAdicionando(true)}>
-            Adicionar veículo
+            Adicionar carro
           </Button>
         </header>
 
@@ -102,18 +102,18 @@ export default function Garagem() {
               Sua garagem está vazia
             </h2>
             <p className="mx-auto mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-muted">
-              Salve um veículo e a compatibilidade dele fica a um toque de distância, sem
+              Salve um carro e a compatibilidade dele fica a um toque de distância, sem
               precisar digitar a placa de novo.
             </p>
             <Button className="mt-6" Icone={Plus} onClick={() => setAdicionando(true)}>
-              Adicionar meu primeiro veículo
+              Adicionar meu primeiro carro
             </Button>
           </div>
         )}
 
         {veiculos.length > 0 && (
           <ul
-            aria-label="Veículos salvos"
+            aria-label="Carros salvos"
             className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
           >
             {veiculos.map((veiculo) => (

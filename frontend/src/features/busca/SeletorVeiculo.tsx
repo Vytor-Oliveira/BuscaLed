@@ -120,7 +120,7 @@ export function SeletorVeiculo({ onBuscar, variante = "heroi" }: Readonly<Props>
     >
       <Tabs value={aba} onValueChange={setAba}>
         <div className={cn(heroi ? "p-3 pb-0" : "p-2.5 pb-0")}>
-          <TabsList rotulo="Como você quer buscar o veículo">
+          <TabsList rotulo="Como você quer buscar o carro">
             <TabsTrigger value="placa">Pela placa</TabsTrigger>
             <TabsTrigger value="manual">Marca, modelo e ano</TabsTrigger>
           </TabsList>
@@ -131,7 +131,7 @@ export function SeletorVeiculo({ onBuscar, variante = "heroi" }: Readonly<Props>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
               <div className="flex-1">
                 <Input
-                  rotulo="Placa do veículo"
+                  rotulo="Placa do carro"
                   value={placa}
                   onChange={(e) => {
                     setPlaca(mascaraPlaca(e.target.value));
@@ -190,7 +190,7 @@ export function SeletorVeiculo({ onBuscar, variante = "heroi" }: Readonly<Props>
                     <Link to="/entrar" className="font-semibold underline underline-offset-2">
                       Entre na sua conta
                     </Link>{" "}
-                    ou informe o veículo abaixo.
+                    ou informe o carro abaixo.
                   </>
                 ) : null}
               </span>

@@ -20,13 +20,13 @@ export default function NaoEncontrada() {
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
             O endereço pode ter mudado, ou o link que te trouxe aqui está
-            desatualizado. A busca por veículo continua na página inicial.
+            desatualizado. A busca por carro continua na página inicial.
           </p>
           <Link
             to="/"
             className="mt-7 inline-flex h-11 items-center rounded-[var(--radius-sm)] bg-brand-600 px-5 text-sm font-semibold text-on-brand shadow-sm dark:text-[#07111c]"
           >
-            Buscar meu veículo
+            Buscar meu carro
           </Link>
         </div>
       </main>

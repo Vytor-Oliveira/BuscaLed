@@ -9,7 +9,7 @@ const campo = (v: string) => {
   return `"${seguro.replaceAll('"', '""')}"`;
 };
 
-const COLUNAS = ["Ticket", "Cliente", "Telefone", "Veículo", "Produtos", "Data", "Status"];
+const COLUNAS = ["Ticket", "Cliente", "Telefone", "Carro", "Produtos", "Data", "Status"];
 
 /**
  * Exportacao da fila. O separador e `;` porque o Excel em pt-BR usa virgula

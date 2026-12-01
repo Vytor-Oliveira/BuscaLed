@@ -15,7 +15,7 @@ const ROTULO_PAPEL: Record<UserRole, string> = {
 const EXPLICACAO_PAPEL: Record<UserRole, string> = {
   admin: "Mantém o catálogo, o estoque e a matriz de compatibilidade.",
   rep: "Atende a fila de pedidos e fala com os clientes.",
-  user: "Busca compatibilidade, salva veículos e gera reservas.",
+  user: "Busca compatibilidade, salva carros e gera reservas.",
 };
 
 export default function Conta() {

@@ -1,17 +1,15 @@
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTema, type Tema } from "../../app/theme";
 import { cn } from "../../lib/cn";
 
 const OPCOES: { valor: Tema; rotulo: string; Icone: typeof Sun }[] = [
   { valor: "claro", rotulo: "Tema claro", Icone: Sun },
   { valor: "escuro", rotulo: "Tema escuro", Icone: Moon },
-  { valor: "sistema", rotulo: "Seguir o sistema", Icone: Monitor },
 ];
 
 /**
- * Três estados explícitos em vez de um botão que alterna: "seguir o sistema" é
- * uma escolha de verdade, e um alternador de dois estados não consegue voltar
- * para ela.
+ * Dois estados explícitos em vez de um botão que alterna sozinho: assim o que
+ * está valendo aparece na tela, em vez de depender de o usuário adivinhar.
  */
 export function ThemeToggle({ className }: Readonly<{ className?: string }>) {
   const { tema, definirTema } = useTema();

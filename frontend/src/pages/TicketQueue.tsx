@@ -216,7 +216,7 @@ export default function TicketQueue() {
               </colgroup>
               <thead>
                 <tr className="border-b border-line bg-sunken">
-                  {["Pedido", "Cliente", "Veículo", "Itens", "Criado", "Situação", ""].map(
+                  {["Pedido", "Cliente", "Carro", "Itens", "Criado", "Situação", ""].map(
                     (coluna) => (
                       <th
                         key={coluna}

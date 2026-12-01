@@ -59,7 +59,7 @@ describe("TicketQueue", () => {
   });
 
   // O veículo passou a ser guardado no ticket; pedido antigo fica sem.
-  it("mostra o veículo do pedido, e o traço só quando não há", async () => {
+  it("mostra o carro do pedido, e o traço só quando não há", async () => {
     montar([
       ticket(),
       ticket({ id: "bbbb2222-0000-0000-0000-00000000cd34", vehicle: null }),

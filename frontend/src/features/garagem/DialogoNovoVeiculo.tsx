@@ -49,7 +49,7 @@ export function DialogoNovoVeiculo({
   });
 
   function sucesso() {
-    toast.sucesso("Veículo salvo na garagem.");
+    toast.sucesso("Carro salvo na garagem.");
     void clienteDeConsulta.invalidateQueries({ queryKey: ["garagem"] });
     fechar();
   }
@@ -69,7 +69,7 @@ export function DialogoNovoVeiculo({
     onSuccess: sucesso,
     onError: (erro) =>
       setErroManual(
-        erro instanceof ApiError ? erro.message : "Não foi possível salvar o veículo."
+        erro instanceof ApiError ? erro.message : "Não foi possível salvar o carro."
       ),
   });
 
@@ -108,11 +108,11 @@ export function DialogoNovoVeiculo({
     <Dialog
       aberto={aberto}
       onFechar={fechar}
-      titulo="Adicionar veículo"
-      descricao="A placa serve só para descobrir o veículo: ela não é guardada na garagem."
+      titulo="Adicionar carro"
+      descricao="A placa serve só para descobrir o carro: ela não é guardada na garagem."
     >
       <Tabs value={aba} onValueChange={setAba}>
-        <TabsList rotulo="Como identificar o veículo">
+        <TabsList rotulo="Como identificar o carro">
           <TabsTrigger value="placa">Pela placa</TabsTrigger>
           <TabsTrigger value="manual">Marca, modelo e ano</TabsTrigger>
         </TabsList>

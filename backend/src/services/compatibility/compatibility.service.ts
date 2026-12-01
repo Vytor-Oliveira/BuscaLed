@@ -1,4 +1,5 @@
 import {
+  AmbiguousCandidate,
   AmbiguousVehicleModelError,
   CompatibilityRepository,
   CompatibleLed,
@@ -27,6 +28,24 @@ function codesByPosition(fittings: VehicleFittingRecord[]): Map<LightingPosition
   return grouped;
 }
 
+// O que a tela de escolha mostra: alem do nome e da faixa de ano, a lampada de
+// cada posicao — e isso que separa duas versoes de nome igual.
+function descreverCandidato(entry: {
+  candidate: VehicleModelCandidate;
+  codes: Map<LightingPosition, string[]>;
+}): AmbiguousCandidate {
+  return {
+    id: entry.candidate.id,
+    model: entry.candidate.model,
+    yearStart: entry.candidate.yearStart,
+    yearEnd: entry.candidate.yearEnd,
+    positions: [...entry.codes.entries()].map(([position, socketCodes]) => ({
+      position,
+      socketCodes,
+    })),
+  };
+}
+
 export class CompatibilityService {
   constructor(
     private readonly repository: CompatibilityRepository,
@@ -41,8 +60,17 @@ export class CompatibilityService {
     return this.repository.listModelsByMake(make);
   }
 
-  async findCompatibleLeds(vehicle: VehicleInfo): Promise<PositionCompatibility[]> {
-    const candidates = await this.repository.findVehicleModelCandidates(vehicle);
+  // `modelId` e a volta da tela de escolha: a pessoa ja viu as versoes e disse
+  // qual e a dela. Por id, nao por nome — a matriz repete nomes.
+  async findCompatibleLeds(
+    vehicle: VehicleInfo,
+    modelId?: string
+  ): Promise<PositionCompatibility[]> {
+    const candidates = modelId
+      ? [await this.repository.findVehicleModelById(modelId)].filter(
+          (row): row is VehicleModelCandidate => row !== null
+        )
+      : await this.repository.findVehicleModelCandidates(vehicle);
 
     if (candidates.length === 0) {
       // Registra antes de lançar: busca sem resultado é o dado que mostra
@@ -99,19 +127,19 @@ export class CompatibilityService {
 
     const perCandidate = await Promise.all(
       candidates.map(async (candidate) => ({
-        model: candidate.model,
-        fittings: await this.repository.findFittings(candidate.id),
+        candidate,
+        codes: codesByPosition(await this.repository.findFittings(candidate.id)),
       }))
     );
 
     const merged = new Map<LightingPosition, string[]>();
     for (const entry of perCandidate) {
-      for (const [position, codes] of codesByPosition(entry.fittings)) {
+      for (const [position, codes] of entry.codes) {
         const seen = merged.get(position);
         if (seen && seen.join(",") !== codes.join(",")) {
           throw new AmbiguousVehicleModelError(
             vehicle,
-            perCandidate.map((candidate) => candidate.model)
+            perCandidate.map(descreverCandidato)
           );
         }
         merged.set(position, codes);

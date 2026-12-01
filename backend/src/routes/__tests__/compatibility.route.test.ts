@@ -262,7 +262,7 @@ describe("Compatibility routes (integração real — Postgres, sem mocks)", () 
     expect(farolBaixo.socketCodes).toContain(socket);
   });
 
-  it("retorna 409 com as versões quando acabamentos do mesmo carro têm iluminação diferente", async () => {
+  it("retorna 409 com a iluminação de cada versão, para a tela oferecer a escolha", async () => {
     const runId = Date.now();
     const make = `TESTEAMB${runId}`;
 
@@ -285,6 +285,45 @@ describe("Compatibility routes (integração real — Postgres, sem mocks)", () 
 
     expect(res.status).toBe(409);
     expect(res.body.candidates).toHaveLength(2);
+
+    // O nome nao identifica (a matriz repete nomes): a escolha volta por id, e
+    // cada versao traz a lampada dela para a pessoa reconhecer a sua.
+    const versao = res.body.candidates.find(
+      (c: { id: string }) => c.id === comH7.id
+    );
+    expect(versao).toMatchObject({ model: comH7.model, yearStart: 2020, yearEnd: 2021 });
+    expect(versao.positions).toEqual([
+      { position: "FAROL_BAIXO", socketCodes: [`AMB-H7-${runId}`] },
+    ]);
+  });
+
+  it("resolve sem ambiguidade quando a versão escolhida vem por id", async () => {
+    const runId = Date.now();
+    const make = `TESTEESCOLHA${runId}`;
+
+    const comH4 = await prisma.vehicleModel.create({
+      data: { make, model: `Escolha Base 1.0 ${runId}`, yearStart: 2020, yearEnd: 2021 },
+    });
+    const comH7 = await prisma.vehicleModel.create({
+      data: { make, model: `Escolha Top 2.0 ${runId}`, yearStart: 2020, yearEnd: 2021 },
+    });
+    createdVehicleModelIds.push(comH4.id, comH7.id);
+
+    await prisma.vehicleFitting.createMany({
+      data: [
+        { vehicleModelId: comH4.id, position: "FAROL_BAIXO", socketCode: `ESC-H4-${runId}` },
+        { vehicleModelId: comH7.id, position: "FAROL_BAIXO", socketCode: `ESC-H7-${runId}` },
+      ],
+    });
+
+    const res = await request(app).get(
+      `/compatibility?make=${make}&model=ESCOLHA&year=2020&modelId=${comH7.id}`
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body.positions).toHaveLength(1);
+    // So o encaixe da versao escolhida: nada do outro acabamento se mistura.
+    expect(res.body.positions[0].socketCodes).toEqual([`ESC-H7-${runId}`]);
   });
 
   it("une as posições quando uma falta num acabamento (lacuna da planilha, não contradição)", async () => {

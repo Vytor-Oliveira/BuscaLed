@@ -1,4 +1,4 @@
-import { api } from "./client";
+import { ApiError, api } from "./client";
 
 export type LightingPosition =
   | "FAROL_BAIXO"
@@ -64,12 +64,36 @@ export function listarModelos(make: string): Promise<{ models: VehicleModelOptio
   return api<{ models: VehicleModelOption[] }>("/compatibility/models", { query: { make } });
 }
 
+/**
+ * Uma das versoes que o carro informado pode ser. A matriz repete o mesmo nome
+ * em faixas de ano diferentes, entao o que separa uma da outra e a lampada de
+ * cada posicao — por isso ela vem junto.
+ */
+export interface VersaoDoVeiculo {
+  id: string;
+  model: string;
+  yearStart: number;
+  yearEnd: number;
+  positions: { position: LightingPosition; socketCodes: string[] }[];
+}
+
+/** As versoes que o 409 trouxe, ou null se o erro foi outro. */
+export function versoesDoErro(erro: unknown): VersaoDoVeiculo[] | null {
+  if (!(erro instanceof ApiError) || erro.status !== 409) {
+    return null;
+  }
+  const corpo = erro.body as { candidates?: unknown } | null;
+  const versoes = corpo?.candidates;
+  return Array.isArray(versoes) && versoes.length > 0 ? (versoes as VersaoDoVeiculo[]) : null;
+}
+
 export function buscarCompatibilidade(
   make: string,
   model: string,
-  year: number
+  year: number,
+  modelId?: string
 ): Promise<{ positions: PositionCompatibility[] }> {
   return api<{ positions: PositionCompatibility[] }>("/compatibility", {
-    query: { make, model, year },
+    query: { make, model, year, modelId },
   });
 }

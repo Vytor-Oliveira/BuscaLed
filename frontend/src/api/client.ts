@@ -9,7 +9,10 @@ export function baseDaApi(): string {
 export class ApiError extends Error {
   constructor(
     readonly status: number,
-    message: string
+    message: string,
+    // O corpo inteiro, nao so a frase: o 409 da compatibilidade manda junto as
+    // versoes do carro, e a tela precisa delas para oferecer a escolha.
+    readonly body: unknown = null
   ) {
     super(message);
     this.name = "ApiError";
@@ -91,7 +94,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       data && typeof data === "object" && "error" in data
         ? String((data as { error: unknown }).error)
         : `Erro ${response.status}.`;
-    throw new ApiError(response.status, message);
+    throw new ApiError(response.status, message, data);
   }
 
   return data as T;

@@ -25,11 +25,14 @@ export class PrismaCompatibilityRepository implements CompatibilityRepository {
       (row) => row.yearStart <= vehicle.year && row.yearEnd >= vehicle.year
     );
 
-    return matchModelCandidates(
-      vehicle.model,
-      sameYear.map((row) => ({ id: row.id, model: row.model })),
-      sameMake.map((row) => row.model)
-    );
+    return matchModelCandidates(vehicle.model, sameYear, sameMake.map((row) => row.model));
+  }
+
+  findVehicleModelById(id: string): Promise<VehicleModelCandidate | null> {
+    return this.prisma.vehicleModel.findUnique({
+      where: { id },
+      select: { id: true, model: true, yearStart: true, yearEnd: true },
+    });
   }
 
   async listMakes(): Promise<string[]> {

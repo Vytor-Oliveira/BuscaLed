@@ -4,11 +4,14 @@ import { Marca } from "./Marca";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line bg-surface">
+    // Mesmo motivo do header: a arte da logo so existe para fundo escuro, entao
+    // o rodape leva a paleta escura nos dois temas em vez de a marca virar um
+    // bloco colado sobre a pagina clara.
+    <footer data-theme="dark" className="mt-20 border-t border-line bg-surface">
       <div className="container-app flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Link to="/" aria-label="BuscaLED, página inicial" className="inline-flex">
-            <Marca tamanho="sm" />
+            <Marca tamanho="sm" emFundoEscuro />
           </Link>
           <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
             Motor de compatibilidade de iluminação automotiva LED. Catálogo e tabela de

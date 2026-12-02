@@ -3,6 +3,7 @@ import { PackageSearch, ShieldCheck } from "lucide-react";
 import { SeletorVeiculo, type VeiculoEscolhido } from "../features/busca/SeletorVeiculo";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { VideoDemonstracao } from "../components/site/VideoDemonstracao";
 import { AjudaInline } from "../components/ui/Tooltip";
 import {
   EXPLICACAO_ENCAIXE,
@@ -158,6 +159,17 @@ export default function Landing() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="video" className="container-app scroll-mt-20 pb-16 lg:pb-20">
+          <h2 className="max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.1rem)] font-bold tracking-[-0.025em] text-ink">
+            Veja funcionando
+          </h2>
+          <p className="mt-3 max-w-[58ch] text-[14.5px] leading-relaxed text-muted">
+            Da busca do carro até a reserva chegar ao representante.
+          </p>
+
+          <VideoDemonstracao />
         </section>
 
         {/* As 13 posições: dado real do domínio, não preenchimento. */}

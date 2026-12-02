@@ -30,7 +30,7 @@ podendo ter múltiplos modelos disponíveis (S14, S14X, S16, S17, S17X, Ultraled
 entre outros). O cliente final gera um ticket de reserva consolidado e acompanha seu
 pedido; o representante comercial gerencia pedidos, edita produtos, controla estoque e
 contata o cliente via WhatsApp direto do painel — tudo com **Privacy by Design** (a placa
-do veículo nunca é persistida em nenhuma camada de dados).
+do veículo nunca é vinculada a um usuário, sessão ou veículo salvo).
 
 ## Público-alvo
 
@@ -88,7 +88,7 @@ do veículo nunca é persistida em nenhuma camada de dados).
 Arquitetura de três camadas (frontend SPA, backend API REST e banco relacional), com
 serviços auxiliares para autenticação OAuth2, fila de notificação e integração com
 apiplacas.com.br. Decisões arquiteturais centrais: (1) Privacy by Design — a placa nunca
-é gravada; (2) pedidos multi-item via `ticket_items` com rastreamento de edições;
+é ligada a uma pessoa; (2) pedidos multi-item via `ReservationItem` com rastreamento de edições;
 (3) controle de estoque com decremento apenas ao concluir o ticket.
 
 ```
@@ -110,12 +110,13 @@ Frontend (React + Vite) ── requisições REST ──▶ Backend API (Node.js
 
 | Entidade | Responsabilidade |
 |---|---|
-| `users` | Clientes, representantes e admins |
-| `vehicles` | Veículos salvos na Garagem Virtual — sem coluna de placa (Privacy by Design) |
-| `products` | Produtos LED com `stock_quantity`, `stock_min_alert`, preço e custo em centavos, foto e lâmpadas por kit |
-| `compatibility_matrix` | Matriz De-Para: modelo/ano de veículo × posição de farol × produto |
-| `tickets` / `ticket_items` | Pedido consolidado e seus itens; registra produto original e substituto quando editado |
-| `search_history` | Histórico analítico de buscas — sem dados de placa |
+| `User` | Clientes, representantes e admins |
+| `GarageVehicle` | Veículos salvos na Garagem Virtual — sem coluna de placa (Privacy by Design) |
+| `LedModel` | Produtos LED com `stockQty`, `stockMin`, preço e custo em centavos, foto e lâmpadas por kit (`unitsPerKit`) |
+| `VehicleModel` / `VehicleFitting` | Matriz De-Para: veículo e faixa de ano × posição de farol × código de soquete. O produto não é ligado ao veículo diretamente — o encaixe é que casa com o `socketCode` do `LedModel` |
+| `Reservation` / `ReservationItem` | Pedido consolidado e seus itens; registra produto original e substituto quando editado |
+| `SearchHistory` | Histórico analítico de buscas — sem dados de placa |
+| `PlateCache` | Cache anônimo `placa → marca/modelo/ano`, TTL 90 dias — sem `userId`, para não repagar a API de placas |
 
 ### Faixas de ano da matriz de compatibilidade
 
@@ -149,7 +150,7 @@ na planilha de origem. Sem `--allow-rejects`, a importação termina com código
 
 ## Regras de negócio principais
 
-- A placa do veículo nunca é gravada vinculada a um usuário, sessão ou à Garagem Virtual (RN02). Existe um cache anônimo (Redis, `placa → marca/modelo/ano`, TTL 90 dias) só para evitar reconsultar a API paga pela mesma placa — sem nenhuma referência a conta ou histórico de navegação
+- A placa do veículo nunca é gravada vinculada a um usuário, sessão ou à Garagem Virtual (RN02). Existe um cache anônimo em duas camadas (Redis e a tabela `PlateCache` no Postgres, ambos `placa → marca/modelo/ano` com TTL de 90 dias) só para evitar reconsultar a API paga pela mesma placa. A linha guarda apenas o retorno da consulta e a data de expiração: não tem `userId` nem registro de quem consultou, e é apagada na leitura assim que vence — não há como ligar uma placa a uma pessoa
 - A consulta de placa exige login e tem limite de 5 consultas gratuitas por conta (decisão de custo — a API é paga por consulta); repetir uma placa já consultada usa o cache e não conta no limite
 - O ticket de reserva não constitui venda confirmada nem obrigação financeira (RN04)
 - O estoque só é decrementado quando o representante marca o ticket como Concluído (RN12)

@@ -177,6 +177,32 @@ describe("Landing", () => {
     expect(screen.getByText("Gere a reserva")).toBeInTheDocument();
   });
 
+  // RN02 vale para o vídeo também: enquanto ninguém pede o play, nenhum script
+  // do Google entra na home.
+  it("mostra a capa do vídeo sem carregar o YouTube antes do clique", () => {
+    montar();
+
+    expect(screen.getByRole("heading", { name: "Veja funcionando" })).toBeInTheDocument();
+    expect(document.querySelector("iframe")).toBeNull();
+
+    const capa = document.querySelector('img[src="/buscaled-capa.webp"]');
+    expect(capa).toBeInTheDocument();
+  });
+
+  it("cria o player do YouTube no clique, sem cookie e sem sugeridos de fora", () => {
+    montar();
+
+    fireEvent.click(screen.getByRole("button", { name: /Assistir ao vídeo/ }));
+
+    const player = document.querySelector("iframe");
+    expect(player).toBeInTheDocument();
+    expect(player).toHaveAttribute(
+      "src",
+      "https://www.youtube-nocookie.com/embed/TmlKTOIXoKI?autoplay=1&rel=0"
+    );
+    expect(document.querySelector('img[src="/buscaled-capa.webp"]')).toBeNull();
+  });
+
   it("lista as treze posições que o catálogo cobre", () => {
     montar();
 
